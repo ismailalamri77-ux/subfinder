@@ -199,6 +199,7 @@
   }
 </style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="//libtl.com/sdk.js" data-zone="12520502" data-sdk="show_12520502"></script>
 </head>
 <body>
 <div class="wrap">
@@ -1049,6 +1050,16 @@
 </script>
 <script>
 (function(){try{if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();}}catch(e){}})();
+</script>
+<script>
+(function(){
+  try{ if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();} }catch(e){}
+  var shown=false;
+  function showAd(){ if(shown||typeof show_12520502!=="function")return; shown=true; show_12520502().catch(function(){}); }
+  setTimeout(function(){ try{ if(typeof show_12520502==="function") show_12520502({type:"preload"}).catch(function(){}); }catch(e){} },3000);
+  setTimeout(showAd,20000);
+  document.addEventListener("click",function(){ setTimeout(showAd,8000); },{once:true});
+})();
 </script>
 </body>
 </html>
